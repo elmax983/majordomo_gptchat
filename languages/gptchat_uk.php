@@ -50,6 +50,10 @@ $dictionary = array(
 	'GPTCHAT_SAY_RESULT' => 'Вимовити відповідь',
 	'GPTCHAT_PARAM_MODEL' => 'Модель',
 	'GPTCHAT_PARAM_TEMPERATURE' => 'Температура',
+	'GPTCHAT_LOG_IMAGE_UNSUPPORTED' => 'Введення зображення не підтримується для моделі %s, зображення ігнорується',
+	'GPTCHAT_LOG_CURL_ERROR' => 'Помилка cURL gptchat: %s',
+	'GPTCHAT_LOG_CANNOT_ANSWER' => 'Не вдалося отримати відповідь: %s',
+	'GPTCHAT_LOG_IAM_TOKEN_ERROR' => 'Не вдалося отримати iamToken: %s',
 );
 
 foreach ($dictionary as $key => $value) {
