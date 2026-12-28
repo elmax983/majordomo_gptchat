@@ -26,6 +26,17 @@ class gptchat extends module
     }
 
     /**
+     * Localized module text with English fallback
+     *
+     * @access public
+     */
+    function t($key, $default = '')
+    {
+        $name = 'LANG_' . $key;
+        return defined($name) ? constant($name) : $default;
+    }
+
+    /**
      * saveParams
      *
      * Saving module parameters
@@ -237,9 +248,9 @@ class gptchat extends module
 
         $out = array();
 
-        $sys_params = 'Model: ' . $chat['MODEL'] . '; ';
+        $sys_params = $this->t('GPTCHAT_PARAM_MODEL', 'Model') . ': ' . $chat['MODEL'] . '; ';
         if ($chat['TEMPERATURE']) {
-            $sys_params .= ' Temperature: ' . $chat['TEMPERATURE'] . '; ';
+            $sys_params .= ' ' . $this->t('GPTCHAT_PARAM_TEMPERATURE', 'Temperature') . ': ' . $chat['TEMPERATURE'] . '; ';
         }
 
         if ($chat['USE_PRESCRIPT'] && $chat['PRESCRIPT']) {
